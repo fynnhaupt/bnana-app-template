@@ -8,7 +8,7 @@ An app is a resource of its own, but it has no NUI page. It brings a JavaScript 
 
 The example lets the player choose a photo and post it, and shows what everybody has posted:
 
-1. The app calls a NUI callback of its client script with `callResource`.
+1. The app calls a NUI callback of its client script, with `callResource` of the kit.
 2. The client script asks the server script with a net event.
 3. The server script checks the request, keeps the post and answers.
 
@@ -70,6 +70,7 @@ For releases, let GitHub Actions open pull requests: in your repository, go to *
 
 ### The app
 
+- `main.ts` exports the app, with the screen it starts with, and `posts.tsx` is that screen. `call-client.ts` calls the client script, with the types of its callbacks.
 - The build leaves React and the kit out of `app.js`, and the phone hands over its own: with two copies of React, hooks fail. So React is not a dependency here, only its types are, and you can't use a library that brings a React of its own.
 - The styles are in a CSS module, so they only apply inside the app.
 - The screens of an app are gone while another app is open, and so is what they keep in `useState`.
@@ -97,7 +98,7 @@ Its format is described in the [manifest docs](https://americasm.tech/docs/dev/r
 
 ## Types
 
-Types come from the [AmericasM SDK](https://github.com/fynnhaupt/americasm-sdk): [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for the scripts and [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) for the app.
+Types come from the [AmericasM SDK](https://github.com/fynnhaupt/americasm-sdk): [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for the scripts and [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) for the app. Those of the kit come from `@bnana-phone/kit` in the [Bnana Phone SDK](https://github.com/fynnhaupt/bnana-phone-sdk), which also has the Vite plugin that builds the app.
 
 Declare your own events and callbacks once, on the side that handles them:
 

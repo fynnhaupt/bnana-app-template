@@ -11,9 +11,11 @@
   "private": true,
   "scripts": {
     "dev": "concurrently \"pnpm:dev:*\"",
+    "dev:ui": "vite build --watch --mode development",
     "dev:client": "tstl --watch -p tsconfig.client.json --noEmit false",
     "dev:server": "tstl --watch -p tsconfig.server.json --noEmit false",
     "build": "node scripts/clean.ts && concurrently \"pnpm:build:*\" && node scripts/pack.ts",
+    "build:ui": "vite build && node scripts/check-app.ts",
     "build:client": "tstl -p tsconfig.client.json --noEmit false",
     "build:server": "tstl -p tsconfig.server.json --noEmit false",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
@@ -27,6 +29,8 @@
   "devDependencies": {
     "@americasm-sdk/ts-types": "^0.1.0",
     "@americasm-sdk/tstl-types": "^1.0.0",
+    "@bnana-phone/contracts": "github:fynnhaupt/bnana-phone-sdk#534f28f5911cf6fa43bf59f58153b5fb408e644f&path:/packages/contracts",
+    "@bnana-phone/kit": "github:fynnhaupt/bnana-phone-sdk#534f28f5911cf6fa43bf59f58153b5fb408e644f&path:/packages/kit",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",

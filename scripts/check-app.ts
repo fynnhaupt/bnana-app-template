@@ -5,7 +5,7 @@ import { parseAst } from 'vite';
 // The phone hands its own React and kit to the app. With a copy of either in `app.js`, the build works
 // but the hooks fail in the game. So this checks that they are still imported, and that nothing else is.
 const KIT = '@bnana-phone/kit';
-const PROVIDED = ['react', 'react/jsx-runtime', KIT];
+const PROVIDED = /^(react(-dom)?(\/.*)?|@bnana-phone\/kit)$/;
 
 const file = join(resolve(import.meta.dirname, '..'), 'dist/ui/app.js');
 
@@ -22,7 +22,7 @@ for (const node of parseAst(readFileSync(file, 'utf8')).body) {
 }
 
 const problems = [...imports]
-  .filter((name) => !PROVIDED.includes(name))
+  .filter((name) => !PROVIDED.test(name))
   .map((name) => `It imports "${name}", which the phone doesn't provide.`);
 if (!imports.has(KIT)) problems.push(`It doesn't import "${KIT}": is a copy of it inside?`);
 if (!imports.has('react') && !imports.has('react/jsx-runtime')) {

@@ -16,7 +16,7 @@ There are no tests.
 
 ## Layout
 
-- `src/ui/` — the app, built to `dist/ui/app.js` and `dist/ui/app.css`
+- `src/ui/` — the app, built to `dist/ui/app.js` and `dist/ui/app.css`; `main.ts` exports it as `default`, `call-client.ts` calls the client script
 - `src/client/` — client script, bundled to `dist/client.lua`
 - `src/server/` — server script, bundled to `dist/server.lua`
 - Inside, both are built the same way (rules under [Scripts](#scripts)): `main.ts` only starts the features, `<feature>/` has one folder per feature with its `index.ts`, and `types/` the declaration files of the side
@@ -53,7 +53,7 @@ A Husky pre-commit hook runs lint-staged: ESLint with fixes and Prettier on stag
 
 - React and the kit come from the phone. Never bundle either, and add no library that does: hooks fail with two copies of React. React's types are only a dev dependency.
 - Build screens from the components of the kit. Styles go in CSS modules, so that they only apply inside the app.
-- The app has no page: call the client script with `callResource`. `SendNUIMessage` doesn't reach it.
+- The app has no page: call the client script with `callClient` of `src/ui/call-client.ts`, which knows the types of its callbacks, not with `callResource` of the kit. `SendNUIMessage` doesn't reach it.
 - The screens are unmounted while another app is open.
 - What is drawn on a canvas doesn't show on the phone: use SVG or elements.
 
