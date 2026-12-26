@@ -18,7 +18,7 @@ The example shows what everybody has posted. On its second screen, "New post", t
 > - `bnana-phone-data`, the data resource of the phone, takes the registration of an app with its export `registerApp`. Until then the server console says at the start that the app is not on the phone.
 > - `bnana-phone-core`, the phone, loads the module of an app and gives it React and the kit.
 >
-> The names of the kit are a draft and can change until then. The kit and the contracts come from a commit on GitHub until their first prerelease is on npm.
+> The names of the kit are a draft and can change until then. The kit and the contracts are prereleases (`rc`) on npm.
 
 ## Getting started
 
