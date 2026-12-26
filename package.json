@@ -18,12 +18,13 @@
     "build:ui": "vite build && node scripts/check-app.ts",
     "build:client": "tstl -p tsconfig.client.json --noEmit false",
     "build:server": "tstl -p tsconfig.server.json --noEmit false",
+    "type-check": "tsc -p tsconfig.node.json",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
     "format:fix": "prettier --write --ignore-unknown .",
     "version-packages": "changeset version && node scripts/version.ts",
-    "publish-package": "pnpm lint && pnpm format && pnpm build && changeset publish",
+    "publish-package": "pnpm lint && pnpm format && pnpm type-check && pnpm build && changeset publish",
     "prepare": "husky"
   },
   "devDependencies": {

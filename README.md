@@ -43,14 +43,14 @@ The finished resource is in `build/`. It needs `bnana-phone-data` on the server 
 
 A few files still point to this template. Change them for your app:
 
-| File                     | What to change                                                                        |
-| ------------------------ | ------------------------------------------------------------------------------------- |
-| `resource.toml`          | `name` and `author` of your resource; set `version` to `0.0.0`, later releases set it |
-| `package.json`           | `name`, `description`, `license` and `repository.url`; set `version` to `0.0.0`       |
-| `.changeset/config.json` | `repo` in the `changelog` entry, as `owner/repository`, so changelog links work       |
-| `src/**/*`               | The `bnana-phone-app-template` prefix of the events, in the scripts and in `types/`   |
-| `LICENSE`                | The name in it, or the whole license                                                  |
-| `README.md`, `AGENTS.md` | What they say about the template                                                      |
+| File                     | What to change                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `resource.toml`          | `name`, `author` and `description` of your resource; set `version` to `0.0.0`, later releases set it |
+| `package.json`           | `name`, `description`, `license` and `repository.url`; set `version` to `0.0.0`                      |
+| `.changeset/config.json` | `repo` in the `changelog` entry, as `owner/repository`, so changelog links work                      |
+| `src/**/*`               | The `bnana-phone-app-template` prefix of the events, in the scripts and in `types/`                  |
+| `LICENSE`                | Keep its notice, and add your own next to it                                                         |
+| `README.md`, `AGENTS.md` | What they say about the template                                                                     |
 
 If the template came with a `CHANGELOG.md`, delete it, so your changelog starts with your first release.
 
@@ -94,7 +94,7 @@ There is no shared script, as the example doesn't need one. To add one, take `ts
 - `files` lists the built app, so that players download it.
 - `callback_strict_mode = false` lets the page of the phone call the NUI callbacks of your resource. So can the page of every other resource. Strict mode is on by default, and then only a page of your own resource can. The manifest docs don't list this setting.
 
-The rest of the format is described in the [manifest docs](https://americasm.tech/docs/dev/resources).
+The rest of the format is described in the [manifest docs](https://americasm.tech/docs#manifest).
 
 ## Types
 
@@ -121,6 +121,7 @@ Run these from the root:
 | ----------------- | ------------------------------------------------------------------------ |
 | `pnpm dev`        | Rebuild the app and the Lua bundles into `dist/` whenever a file changes |
 | `pnpm build`      | Clean `dist/`, build everything, and pack the resource into `build/`     |
+| `pnpm type-check` | Check the types of `vite.config.ts` and `scripts/`                       |
 | `pnpm lint`       | Lint with ESLint                                                         |
 | `pnpm lint:fix`   | Lint and fix with ESLint                                                 |
 | `pnpm format`     | Check formatting with Prettier                                           |
@@ -128,7 +129,7 @@ Run these from the root:
 
 To build one part only, run `pnpm build:ui`, `pnpm build:client` or `pnpm build:server`. `pnpm build:ui` also checks that `app.js` still imports React and the kit and nothing else, and looks for a React that a library brought along.
 
-Type errors are reported by TypeScriptToLua when it compiles the scripts, and by Vite when it builds the app. There are no tests.
+Type errors are reported by TypeScriptToLua when it compiles the scripts, and by Vite when it builds the app. `pnpm type-check` covers the rest, the build itself. There are no tests.
 
 A pre-commit hook runs ESLint and Prettier on staged files.
 

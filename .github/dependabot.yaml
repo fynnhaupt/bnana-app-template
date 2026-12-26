@@ -4,6 +4,9 @@ updates:
     directory: '/'
     schedule:
       interval: 'daily'
+    # typescript-to-lua only works with the exact version of TypeScript it asks for.
+    ignore:
+      - dependency-name: 'typescript'
     groups:
       react:
         patterns: ['react', '@types/react']

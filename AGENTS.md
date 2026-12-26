@@ -23,7 +23,7 @@ There are no tests.
 - `src/shared/types/` — types that the app and both scripts use; there is no shared script
 - `stream/` — streamed assets, optional; copied into `build/` when it exists and declared under `[stream]` in `resource.toml`
 - `scripts/` — Node build helpers: `clean.ts` removes `dist/`, `check-app.ts` checks what `app.js` imports and looks for a React inside it, `pack.ts` copies `dist/`, `stream/` (if present), `resource.toml`, README and license into `build/`, `version.ts` copies the version into `resource.toml`
-- `resource.toml` — the resource manifest; see https://americasm.tech/docs/dev/resources
+- `resource.toml` — the resource manifest; see https://americasm.tech/docs#manifest
 - `tsconfig.*.json` — one project per target: `client`, `server` (TSTL), `ui` (Vite), `node` (`vite.config.ts` and `scripts/`)
 
 `dist/` and `build/` are generated; do not edit them. When you add a script file or an asset, check that `resource.toml` still lists what the resource needs.
@@ -35,18 +35,19 @@ There are no tests.
 | `pnpm dev`        | Watch and rebuild the app and both Lua bundles                           |
 | `pnpm build`      | Clean `dist/`, build the app and the Lua bundles, pack into `build/`     |
 | `pnpm build:ui`   | Build only the app and check it; same for `build:client`, `build:server` |
+| `pnpm type-check` | Types of `vite.config.ts` and `scripts/`                                 |
 | `pnpm lint`       | ESLint, zero warnings allowed                                            |
 | `pnpm lint:fix`   | ESLint with fixes                                                        |
 | `pnpm format`     | Prettier check                                                           |
 | `pnpm format:fix` | Prettier                                                                 |
 
-There is no separate type-check script: TSTL reports type errors when it compiles, and `vite-plugin-checker` reports them when it builds the app.
+TSTL reports type errors of the scripts when it compiles, and `vite-plugin-checker` those of the app when Vite builds it. `pnpm type-check` covers what neither sees: `vite.config.ts` and `scripts/`.
 
 A Husky pre-commit hook runs lint-staged: ESLint with fixes and Prettier on staged code, Prettier on other staged files.
 
 ## Conventions
 
-- Run `pnpm lint`, `pnpm format` and `pnpm build` before you call a change done.
+- Run `pnpm lint`, `pnpm format`, `pnpm type-check` and `pnpm build` before you call a change done.
 - This is a template people learn from: keep the example small, and keep the list under "Using this template" in the README complete when a new place names the template.
 
 ### App

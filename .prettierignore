@@ -16,8 +16,8 @@
 /pnpm-lock.yaml
 
 # output
+/build
 /dist
-/dist-ssr
 
 # misc
 .DS_Store
