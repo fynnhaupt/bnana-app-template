@@ -43,14 +43,14 @@ The finished resource is in `build/`. It needs `bnana-phone-data` on the server 
 
 A few files still point to this template. Change them for your app:
 
-| File                     | What to change                                                                      |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| `resource.toml`          | `name` and `author` of your resource; the version is set on each release            |
-| `package.json`           | `name`, `description`, `license` and `repository.url`; set `version` to `0.0.0`     |
-| `.changeset/config.json` | `repo` in the `changelog` entry, as `owner/repository`, so changelog links work     |
-| `src/**/*`               | The `bnana-phone-app-template` prefix of the events, in the scripts and in `types/` |
-| `LICENSE`                | The name in it, or the whole license                                                |
-| `README.md`, `AGENTS.md` | What they say about the template                                                    |
+| File                     | What to change                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| `resource.toml`          | `name` and `author` of your resource; set `version` to `0.0.0`, later releases set it |
+| `package.json`           | `name`, `description`, `license` and `repository.url`; set `version` to `0.0.0`       |
+| `.changeset/config.json` | `repo` in the `changelog` entry, as `owner/repository`, so changelog links work       |
+| `src/**/*`               | The `bnana-phone-app-template` prefix of the events, in the scripts and in `types/`   |
+| `LICENSE`                | The name in it, or the whole license                                                  |
+| `README.md`, `AGENTS.md` | What they say about the template                                                      |
 
 If the template came with a `CHANGELOG.md`, delete it, so your changelog starts with your first release.
 
@@ -92,9 +92,9 @@ There is no shared script, as the example doesn't need one. To add one, take `ts
 `resource.toml` has no `page`, but two entries under `[nui]`:
 
 - `files` lists the built app, so that players download it.
-- `callback_strict_mode = false` lets the page of the phone call the NUI callbacks of your resource. So can the page of every other resource.
+- `callback_strict_mode = false` lets the page of the phone call the NUI callbacks of your resource. So can the page of every other resource. Strict mode is on by default, and then only a page of your own resource can. The manifest docs don't list this setting.
 
-Its format is described in the [manifest docs](https://americasm.tech/docs/dev/resources).
+The rest of the format is described in the [manifest docs](https://americasm.tech/docs/dev/resources).
 
 ## Types
 
@@ -126,7 +126,7 @@ Run these from the root:
 | `pnpm format`     | Check formatting with Prettier                                           |
 | `pnpm format:fix` | Fix formatting with Prettier                                             |
 
-To build one part only, run `pnpm build:ui`, `pnpm build:client` or `pnpm build:server`. `pnpm build:ui` also checks that `app.js` still imports React and the kit instead of bringing its own.
+To build one part only, run `pnpm build:ui`, `pnpm build:client` or `pnpm build:server`. `pnpm build:ui` also checks that `app.js` still imports React and the kit and nothing else, and that no library brought a React of its own into it.
 
 Type errors are reported by TypeScriptToLua when it compiles the scripts, and by Vite when it builds the app. There are no tests.
 
