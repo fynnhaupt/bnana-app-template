@@ -1,17 +1,13 @@
 // Posts: keeps the latest ones and answers the clients. They are only in memory, so they are gone when
-// the resource restarts. A real app would save them.
+// the resource restarts. A real app would save them: the text in `image` is all it needs of a photo.
+
+import { isImage } from './image';
 
 const MAX_POSTS = 20;
-const MAX_IMAGE_LENGTH = 1000;
 
 /** The newest first. */
 let posts: Post[] = [];
 let lastPostId = 0;
-
-/** A real app should also check that the photo is from a place it trusts: every player loads it. */
-function isImage(this: void, value: unknown): value is string {
-  return typeof value === 'string' && value !== '' && value.length <= MAX_IMAGE_LENGTH;
-}
 
 function addPost(this: void, player: number, image: string): void {
   lastPostId += 1;
