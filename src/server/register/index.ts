@@ -27,18 +27,17 @@ const APP: CustomApp = {
   maker: 'Bnana Phone'
 };
 
-/** The rest of the resource works without the phone, so a problem is only printed. */
+/**
+ * Only called when the data resource has started: `dependencies` in `resource.toml` sees to that at the
+ * start. The rest of the resource works without the phone, so a problem is only printed.
+ */
 function register(this: void): void {
   try {
     // `false` if it is refused, for example because another app has the id. The data resource prints why.
     exports[DATA].registerApp(APP);
   } catch (problem) {
-    const reason =
-      GetResourceState(DATA) === 'started'
-        ? `${DATA} didn't take it. Is it too old for apps of others?`
-        : `${DATA} isn't running. The app registers by itself when that starts.`;
     print(
-      `${GetCurrentResourceName()}: The app "${APP.name}" is not on the phone: ${reason} (${tostring(problem)})`
+      `${GetCurrentResourceName()}: The app "${APP.name}" is not on the phone, as ${DATA} didn't take it. Is it too old for apps of others? (${tostring(problem)})`
     );
   }
 }

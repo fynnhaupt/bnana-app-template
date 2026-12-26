@@ -40,10 +40,6 @@ function GetPlayerName(player)
   return players[player]
 end
 
-function GetResourceState(name)
-  return name == DATA and dataState ~= 'stopped' and 'started' or 'missing'
-end
-
 -- Any name is a function, as in the game: that it is missing shows only when it is called.
 exports = setmetatable({}, {
   __index = function(_, resource)

@@ -55,7 +55,10 @@ A few files still point to this template. Change them for your app:
 | `LICENSE`                      | Keep its notice, and add your own next to it                                                                                |
 | `README.md`, `AGENTS.md`       | What they say about the template                                                                                            |
 
-If the template came with a `CHANGELOG.md`, delete it, so your changelog starts with your first release.
+Delete what is left of the template's own releases:
+
+- The `.md` files in `.changeset/`, except its `README.md`. They name the template's package, so your releases would fail once yours has another name.
+- `CHANGELOG.md`, if there is one, so your changelog starts with your first release.
 
 For releases, let GitHub Actions open pull requests: in your repository, go to **Settings → Actions → General** and turn on **Allow GitHub Actions to create and approve pull requests**.
 
@@ -90,7 +93,7 @@ For releases, let GitHub Actions open pull requests: in your repository, go to *
 - `kit` is the version of the kit's interface, not of its package.
 - `handles` names the screen that opens when another app asks for an action. Here `photo.share` opens `NewPost`, which gets the photo from `useActionInput('photo.share')` and returns to the other app with `finish()`. The name has to be one of `screens` in `src/ui/main.ts`; nothing checks that.
 
-If `bnana-phone-data` isn't running or can't take the app, the console of the server says so, and the rest of the resource goes on. If it refuses the app, for example because of its `id`, it prints the reason itself.
+If `bnana-phone-data` is too old to take apps, the console of the server says so, and the rest of the resource goes on. If it refuses the app, for example because of its `id`, it prints the reason itself.
 
 ### The scripts
 

@@ -57,7 +57,9 @@ export function NewPost() {
       {image !== undefined && <Picture image={image} alt="The chosen photo" />}
       {!isPosting && <Button onClick={() => photo.open()}>Choose photo</Button>}
       {!isPosting && image !== undefined && <Button onClick={() => void post(image)}>Post</Button>}
-      {hasProblem && <p>The photo was not posted. Try again.</p>}
+      {hasProblem && (
+        <p>No answer, or the photo was refused. Look at the posts before you try again.</p>
+      )}
     </Screen>
   );
 }

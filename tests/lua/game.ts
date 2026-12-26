@@ -29,7 +29,7 @@ type Fake = {
 const root = resolve(import.meta.dirname, '../..');
 const FAKE_GAME = readFileSync(join(import.meta.dirname, 'game.lua'), 'utf8');
 
-export const RESOURCE_NAME = /^name = "(.+)"$/m.exec(
+const RESOURCE_NAME = /^name = "(.+)"$/m.exec(
   readFileSync(join(root, 'resource.toml'), 'utf8')
 )![1];
 

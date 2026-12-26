@@ -75,7 +75,7 @@ For `src/client` and `src/server`:
 - Declare events and NUI callbacks once, in `types/` of the side that handles or registers them, and name that file in the comment. Prefix events with the name of the resource.
 - Write `this: void` first in every named function, so TypeScriptToLua calls it with `.` and not `:`.
 - Use only what TypeScriptToLua supports, and no Node or DOM APIs.
-- Only `register/` calls `bnana-phone-data`. A call to it raises an error while it isn't running, so catch it and print what that means.
+- Only `register/` calls `bnana-phone-data`. The resource never starts without it, but goes on when it stops later. A call to an export that it doesn't have raises an error, so catch it and print what that means.
 - File names are in kebab-case and don't repeat the name of their folder.
 
 ### Tests

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { RESOURCE_NAME, startServer } from './game.ts';
+import { startServer } from './game.ts';
 
 const DATA = 'bnana-phone-data';
 
@@ -37,20 +37,16 @@ test('registers again when the data resource restarts, and only then', async () 
   expect(server.apps).toHaveLength(2);
 });
 
-test('says so when the data resource is not there, and registers once it is', async () => {
-  const server = await startServer({ data: 'stopped' });
+test('goes on when the data resource stops, and registers once it is back', async () => {
+  const server = await startServer();
 
-  expect(server.printed).toEqual([
-    expect.stringMatching(
-      `^${RESOURCE_NAME}: The app "Posts" is not on the phone: ${DATA} isn't running`
-    )
-  ]);
-  // The rest works all the same.
+  server.setData('stopped');
   expect(server.ask(1, 'getPosts')).toEqual({ isDone: true });
 
   server.setData('running');
   server.startResource(DATA);
-  expect(server.apps).toHaveLength(1);
+  expect(server.apps).toHaveLength(2);
+  expect(server.printed).toEqual([]);
 });
 
 test('says so when the data resource takes no apps yet', async () => {
