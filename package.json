@@ -1,0 +1,57 @@
+{
+  "name": "bnana-phone-app-template",
+  "description": "A template for your own app on the Bnana Phone.",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fynnhaupt/bnana-phone-app-template"
+  },
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm:dev:*\"",
+    "dev:client": "tstl --watch -p tsconfig.client.json --noEmit false",
+    "dev:server": "tstl --watch -p tsconfig.server.json --noEmit false",
+    "build": "node scripts/clean.ts && concurrently \"pnpm:build:*\" && node scripts/pack.ts",
+    "build:client": "tstl -p tsconfig.client.json --noEmit false",
+    "build:server": "tstl -p tsconfig.server.json --noEmit false",
+    "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
+    "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
+    "format": "prettier --check --ignore-unknown .",
+    "format:fix": "prettier --write --ignore-unknown .",
+    "version-packages": "changeset version && node scripts/version.ts",
+    "publish-package": "pnpm lint && pnpm format && pnpm build && changeset publish",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@americasm-sdk/ts-types": "^0.1.0",
+    "@americasm-sdk/tstl-types": "^1.0.0",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@typescript-to-lua/language-extensions": "^1.19.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "typescript": "6.0.2",
+    "typescript-eslint": "^8.77.0",
+    "typescript-to-lua": "^1.37.6",
+    "vite": "^8.4.5",
+    "vite-plugin-checker": "^1.1.0"
+  },
+  "lint-staged": {
+    "*.{html,css,json,md,yml,yaml}": "prettier --write --ignore-unknown",
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --cache --max-warnings 0 --no-warn-ignored --fix",
+      "prettier --write --ignore-unknown"
+    ]
+  },
+  "packageManager": "pnpm@12.29.0"
+}
