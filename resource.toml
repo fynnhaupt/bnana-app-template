@@ -1,0 +1,23 @@
+# Further information about this file is on https://americasm.tech/docs#manifest
+
+[resource]
+api_version = 2
+name = "bnana-phone-app-template"
+version = "0.0.0"
+author = "Fynn Haupt <fynn.haupt2@gmail.com>"
+description = "A template for your own app on the Bnana Phone"
+dependencies = ["bnana-phone-data"]
+
+[capabilities]
+nui = true
+
+[scripts]
+server = ["dist/server.lua"]
+client = ["dist/client.lua"]
+
+# There is no page: the phone loads the module and its styles into its own page. They are listed so
+# that players download them, and strict mode is off so that the page of the phone may call the NUI
+# callbacks of this resource. So may the page of any other resource: the server checks what comes in.
+[nui]
+callback_strict_mode = false
+files = ["dist/ui/**/*"]
