@@ -5,7 +5,7 @@
 interface Post {
   id: number;
   author: string;
-  /** The address of the photo, as the phone gave it. */
+  /** As the phone gave it: a URL, or a reference `photo:<uuid>`, which only `Picture` of the kit can show. */
   image: string;
 }
 

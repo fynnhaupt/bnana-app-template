@@ -23,14 +23,17 @@
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
     "format:fix": "prettier --write --ignore-unknown .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "version-packages": "changeset version && node scripts/version.ts",
-    "publish-package": "pnpm lint && pnpm format && pnpm type-check && pnpm build && changeset publish",
+    "publish-package": "pnpm lint && pnpm format && pnpm type-check && pnpm test && pnpm build && changeset publish",
     "prepare": "husky"
   },
   "devDependencies": {
     "@americasm-sdk/ts-types": "^0.1.0",
     "@americasm-sdk/tstl-types": "^1.0.0",
-    "@bnana-phone/kit": "^0.0.0",
+    "@bnana-phone/contracts": "github:fynnhaupt/bnana-phone-sdk#c0ebfbe347af8b70037b111007c146a893b7d342&path:packages/contracts",
+    "@bnana-phone/kit": "github:fynnhaupt/bnana-phone-sdk#c0ebfbe347af8b70037b111007c146a893b7d342&path:packages/kit",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
@@ -48,7 +51,9 @@
     "typescript-eslint": "^8.77.0",
     "typescript-to-lua": "^1.37.6",
     "vite": "^8.4.5",
-    "vite-plugin-checker": "^1.1.0"
+    "vite-plugin-checker": "^1.1.0",
+    "vitest": "^5.1.2",
+    "wasmoon": "^1.16.0"
   },
   "lint-staged": {
     "*.{html,css,json,md,yml,yaml}": "prettier --write --ignore-unknown",

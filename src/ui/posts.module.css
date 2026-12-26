@@ -1,5 +1,8 @@
 /* A CSS module: its class names are made unique, so they can't touch the phone or another app. */
-.photo {
-  width: 100%;
-  border-radius: 12px;
+.post {
+  margin: 0;
+}
+
+.author {
+  padding: 4px 0 16px;
 }
