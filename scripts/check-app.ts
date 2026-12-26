@@ -3,12 +3,13 @@ import { join, resolve } from 'node:path';
 import { parseAst } from 'vite';
 
 // The phone hands its own React and kit to the app. With a copy of either in `app.js`, the build works
-// but the hooks fail in the game. So this checks that both are still imported, that nothing else is, and
-// that no React is inside, as a library may bring one. An `import()` of a computed name isn't checked.
+// but the hooks fail in the game. So this checks that both are still imported and nothing else is, and
+// looks for a React that a library brought along. An `import()` of a computed name isn't checked.
 const KIT = '@bnana-phone/kit';
 const PROVIDED = /^(react(-dom)?(\/.*)?|@bnana-phone\/kit)$/;
-// A property of every React, which minifying keeps: the first name since React 19, the second before.
-const REACT_INSIDE = /__CLIENT_INTERNALS_DO_NOT_USE|__SECRET_INTERNALS_DO_NOT_USE/;
+// What minifying leaves of a React: its internals, if anything uses them, and how its hooks call the
+// renderer, `x.H.useState()` since React 19 and `x.current.useState()` before.
+const REACT_INSIDE = /__(CLIENT|SECRET)_INTERNALS_DO_NOT_USE|\.(H|current)\.use[A-Z]\w*\(/;
 
 const file = join(resolve(import.meta.dirname, '..'), 'dist/ui/app.js');
 const code = readFileSync(file, 'utf8');
@@ -48,7 +49,7 @@ if (!imports.has('react') && !imports.has('react/jsx-runtime')) {
   problems.push(`It doesn't import React: is a copy of it inside?`);
 }
 if (REACT_INSIDE.test(code)) {
-  problems.push('It has a React of its own inside, or a part of one: which library brings it?');
+  problems.push('It seems to have a React of its own inside: which library brings it?');
 }
 
 if (problems.length > 0) {

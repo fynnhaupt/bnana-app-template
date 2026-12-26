@@ -126,7 +126,7 @@ Run these from the root:
 | `pnpm format`     | Check formatting with Prettier                                           |
 | `pnpm format:fix` | Fix formatting with Prettier                                             |
 
-To build one part only, run `pnpm build:ui`, `pnpm build:client` or `pnpm build:server`. `pnpm build:ui` also checks that `app.js` still imports React and the kit and nothing else, and that no library brought a React of its own into it.
+To build one part only, run `pnpm build:ui`, `pnpm build:client` or `pnpm build:server`. `pnpm build:ui` also checks that `app.js` still imports React and the kit and nothing else, and looks for a React that a library brought along.
 
 Type errors are reported by TypeScriptToLua when it compiles the scripts, and by Vite when it builds the app. There are no tests.
 

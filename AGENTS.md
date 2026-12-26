@@ -22,7 +22,7 @@ There are no tests.
 - Inside, both are built the same way (rules under [Scripts](#scripts)): `main.ts` only starts the features, `<feature>/` has one folder per feature with its `index.ts`, and `types/` the declaration files of the side
 - `src/shared/types/` — types that the app and both scripts use; there is no shared script
 - `stream/` — streamed assets, optional; copied into `build/` when it exists and declared under `[stream]` in `resource.toml`
-- `scripts/` — Node build helpers: `clean.ts` removes `dist/`, `check-app.ts` checks what `app.js` imports and that no React is inside, `pack.ts` copies `dist/`, `stream/` (if present), `resource.toml`, README and license into `build/`, `version.ts` copies the version into `resource.toml`
+- `scripts/` — Node build helpers: `clean.ts` removes `dist/`, `check-app.ts` checks what `app.js` imports and looks for a React inside it, `pack.ts` copies `dist/`, `stream/` (if present), `resource.toml`, README and license into `build/`, `version.ts` copies the version into `resource.toml`
 - `resource.toml` — the resource manifest; see https://americasm.tech/docs/dev/resources
 - `tsconfig.*.json` — one project per target: `client`, `server` (TSTL), `ui` (Vite), `node` (`vite.config.ts` and `scripts/`)
 
