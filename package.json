@@ -1,7 +1,7 @@
 {
   "name": "bnana-phone-app-template",
   "description": "A template for your own app on the Bnana Phone.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "repository": {
     "type": "git",
