@@ -20,6 +20,11 @@ function sendAnswer(this: void, player: number, requestId: number, isDone: boole
   TriggerClientEvent('bnana-phone-app-template:answer', player, requestId, answer);
 }
 
+/** Tells every client, so that an app that shows the posts loads them again. */
+function tellEverybody(this: void): void {
+  TriggerClientEvent('bnana-phone-app-template:posted', -1);
+}
+
 export function startPosts(this: void): void {
   // A client can send anything: check the arguments before you use them. Who it is comes from `source`,
   // never from the arguments. It is set for every net event; the check narrows its type, which is
@@ -38,5 +43,6 @@ export function startPosts(this: void): void {
     const isDone = isImage(image);
     if (isDone) addPost(source, image);
     sendAnswer(source, requestId, isDone);
+    if (isDone) tellEverybody();
   });
 }

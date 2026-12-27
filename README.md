@@ -12,13 +12,14 @@ The example shows what everybody has posted. On its second screen, "New post", t
 2. The app calls a NUI callback of its client script, with `callResource` of the kit.
 3. The client script asks the server script with a net event.
 4. The server script checks the request, keeps the post and answers.
+5. It also tells every client that there is a new post. The client script passes that on with the export `sendToApp` of the phone, and an app that shows the posts loads them again.
 
 > **The phone can't load apps of others yet.** You can build this template and test its server script, but not see your app in the game. Still to come:
 >
 > - `bnana-phone-data`, the data resource of the phone, takes the registration of an app with its export `registerApp`. Until then the server console says at the start that the app is not on the phone.
 > - `bnana-phone-core`, the phone, loads the module of an app and gives it React and the kit.
 >
-> The names of the kit are a draft and can change until then. The kit and the contracts are prereleases (`rc`) on npm.
+> The names of the kit are a draft and can change until then. The kit and the contracts come from a commit on GitHub until their next prerelease is on npm.
 
 ## Getting started
 
@@ -82,7 +83,7 @@ For releases, let GitHub Actions open pull requests: in your repository, go to *
 - A photo is a URL, or a reference such as `photo:<uuid>` to one that the phone keeps. Save that text as it is, and show it with `Picture`: an `<img>` can't show a reference.
 - The styles are in a CSS module, so they only apply inside the app.
 - The screens of an app are gone while another app is open, and so is what they keep in `useState`.
-- The app has no page, so `SendNUIMessage` of its client script doesn't reach it.
+- The app has no page, so `SendNUIMessage` of its client script doesn't reach it. That one calls `exports['bnana-phone-core'].sendToApp(name, data)` instead, and the screen gets it with `useResourceNews(name, handler)`. News that comes while the screen isn't shown is lost, so `posts.tsx` also loads the posts when it opens.
 - It runs in the page of the phone. An endless loop in it freezes the phone.
 
 ### Registering the app
@@ -116,7 +117,7 @@ The rest of the format is described in the [manifest docs](https://americasm.tec
 
 ## Types
 
-Types come from the [AmericasM SDK](https://github.com/fynnhaupt/americasm-sdk): [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for the scripts and [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) for the app. Those of the kit come from `@bnana-phone/kit` in the [Bnana Phone SDK](https://github.com/fynnhaupt/bnana-phone-sdk), which also has the Vite plugin that builds the app, and those of `registerApp` from `@bnana-phone/contracts` there.
+Types come from the [AmericasM SDK](https://github.com/fynnhaupt/americasm-sdk): [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for the scripts and [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) for the app. Those of the kit come from `@bnana-phone/kit` in the [Bnana Phone SDK](https://github.com/fynnhaupt/bnana-phone-sdk), which also has the Vite plugin that builds the app, and those of `registerApp` and `sendToApp` from `@bnana-phone/contracts` there.
 
 Declare your own events and callbacks once, on the side that handles them:
 
@@ -124,6 +125,7 @@ Declare your own events and callbacks once, on the side that handles them:
 | ------------------------------------- | --------------------------------------------- | ------------------------ | ------------------- |
 | `src/client/types/nui-callbacks.d.ts` | NUI callbacks that the app calls              | `AmericasmNuiCallbacks`  | Client, app         |
 | `src/client/types/events.d.ts`        | Events that client scripts handle             | `AmericasmClientEvents`  | Client              |
+| `src/client/types/exports.d.ts`       | Exports of other resources that you call      | `AmericasmClientExports` | Client              |
 | `src/server/types/events.d.ts`        | Events that server scripts handle             | `AmericasmServerEvents`  | Server              |
 | `src/server/types/exports.d.ts`       | Exports of other resources that you call      | `AmericasmServerExports` | Server              |
 | `src/shared/types/`                   | Types of your own that these declarations use |                          | Client, server, app |

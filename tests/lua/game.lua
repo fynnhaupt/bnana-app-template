@@ -17,6 +17,7 @@ local dataState = 'running'
 -- What the tests look at.
 local apps = {}
 local answers = {}
+local news = {}
 local printed = {}
 
 function print(text)
@@ -33,6 +34,11 @@ function RegisterNetEvent(name)
 end
 
 function TriggerClientEvent(name, player, requestId, answer)
+  -- To every client.
+  if player == -1 then
+    news[#news + 1] = name
+    return
+  end
   answers[#answers + 1] = { name = name, player = player, requestId = requestId, answer = answer }
 end
 
@@ -110,6 +116,10 @@ end
 
 function fake.getAnswers()
   return answers
+end
+
+function fake.getNews()
+  return news
 end
 
 function fake.getPrinted()

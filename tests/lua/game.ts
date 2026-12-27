@@ -23,6 +23,7 @@ type Fake = {
   send: (player: number, name: string, ...args: unknown[]) => void;
   getApps: () => unknown;
   getAnswers: () => unknown;
+  getNews: () => unknown;
   getPrinted: () => unknown;
 };
 
@@ -65,6 +66,10 @@ export async function startServer({ data = 'running' }: { data?: DataState } = {
     /** The calls of `registerApp`, the oldest first. */
     get apps() {
       return toList<CustomApp>(fake.getApps());
+    },
+    /** The names of the events that went to every client, the oldest first. */
+    get news() {
+      return toList<string>(fake.getNews());
     },
     get printed() {
       return toList<string>(fake.getPrinted());
