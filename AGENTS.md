@@ -9,7 +9,7 @@ pnpm, Node 26.
 - Language: TypeScript 6
 - Scripts: `typescript-to-lua`, Lua 5.4 target, one Lua bundle per side
 - App: React 19 and `@bnana-phone/kit`, both provided by the phone; built with Vite 8 into one ES module without imports
-- Types: `@americasm-sdk/tstl-types` and `@bnana-phone/contracts` (scripts), `@americasm-sdk/ts-types` (app). The kit and the contracts come from a commit on GitHub until their next prerelease is on npm; then also remove the override in `pnpm-workspace.yaml`
+- Types: `@americasm-sdk/tstl-types` and `@bnana-phone/contracts` (scripts), `@americasm-sdk/ts-types` (app). The kit and the contracts come from npm as an exact prerelease; a new one also goes into `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`
 - Tooling: `eslint` (`typescript-eslint`, React Hooks), `prettier`, `husky`, `lint-staged`
 
 Tests: Vitest, which runs the compiled server script in Lua 5.4 through `wasmoon`. The app and the client script have none.
