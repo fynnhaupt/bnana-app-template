@@ -14,12 +14,7 @@ The example shows what everybody has posted. On its second screen, "New post", t
 4. The server script checks the request, keeps the post and answers.
 5. It also tells every client that there is a new post. The client script passes that on with the export `sendToApp` of the phone, and an app that shows the posts loads them again.
 
-> **The phone can't load apps of others yet.** You can build this template and test its server script, but not see your app in the game. Still to come:
->
-> - `bnana-phone-data`, the data resource of the phone, takes the registration of an app with its export `registerApp`. Until then the server console says at the start that the app is not on the phone.
-> - `bnana-phone-core`, the phone, loads the module of an app and gives it React and the kit.
->
-> The names of the kit are a draft and can change until then. The kit and the contracts come from a commit on GitHub until their next prerelease is on npm.
+> **Status: release candidate.** To see your app in the game, the server needs `bnana-phone-core` and `bnana-phone-data`, both from `0.1.0-rc.0`, and an adapter, such as the [demo adapter](https://github.com/fynnhaupt/bnana-phone-adapter-demo). The names of the kit can still change. What doesn't work yet for custom apps is in [docs/not-working-yet.md](https://github.com/fynnhaupt/bnana-phone-core/blob/main/docs/not-working-yet.md) of core.
 
 ## Getting started
 
