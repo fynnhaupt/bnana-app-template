@@ -6,4 +6,7 @@ interface AmericasmClientEvents extends AmericasmDefineEvents<{
    * From the server: the answer to the request with this id. Handled in `src/client/posts/index.ts`.
    */
   'bnana-phone-app-template:answer': (this: void, requestId: number, answer: PostsAnswer) => void;
+
+  /** From the server, to everybody: there is a new post. Handled in `src/client/posts/index.ts`. */
+  'bnana-phone-app-template:posted': (this: void) => void;
 }> {}

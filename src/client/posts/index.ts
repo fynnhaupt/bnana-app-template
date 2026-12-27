@@ -1,4 +1,5 @@
 // Posts: the app asks with a NUI callback, and this asks the server and passes its answer on.
+// When the server tells of a new post, it tells the app.
 
 const ANSWER_TIMEOUT = 10_000; // ms
 
@@ -26,6 +27,18 @@ function answer(this: void, requestId: number, result: PostsAnswer): void {
   reply(result);
 }
 
+/**
+ * Tells the app that there is a new post. The app only hears it while it is open, and loads the posts by
+ * itself when it opens, so nothing is lost if this fails: when the phone isn't there, or is too old for news.
+ */
+function tellApp(this: void): void {
+  try {
+    exports['bnana-phone-core'].sendToApp('posted');
+  } catch {
+    // Not printed, as it would be with every post.
+  }
+}
+
 export function startPosts(this: void): void {
   RegisterNUICallback('getPosts', (_data, cb) => {
     TriggerServerEvent('bnana-phone-app-template:getPosts', waitForAnswer(cb));
@@ -37,4 +50,7 @@ export function startPosts(this: void): void {
 
   RegisterNetEvent('bnana-phone-app-template:answer');
   AddEventHandler('bnana-phone-app-template:answer', answer);
+
+  RegisterNetEvent('bnana-phone-app-template:posted');
+  AddEventHandler('bnana-phone-app-template:posted', tellApp);
 }

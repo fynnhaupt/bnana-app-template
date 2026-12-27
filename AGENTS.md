@@ -9,7 +9,7 @@ pnpm, Node 26.
 - Language: TypeScript 6
 - Scripts: `typescript-to-lua`, Lua 5.4 target, one Lua bundle per side
 - App: React 19 and `@bnana-phone/kit`, both provided by the phone; built with Vite 8 into one ES module without imports
-- Types: `@americasm-sdk/tstl-types` and `@bnana-phone/contracts` (scripts), `@americasm-sdk/ts-types` (app).
+- Types: `@americasm-sdk/tstl-types` and `@bnana-phone/contracts` (scripts), `@americasm-sdk/ts-types` (app). The kit and the contracts come from a commit on GitHub until their next prerelease is on npm; then also remove the override in `pnpm-workspace.yaml`
 - Tooling: `eslint` (`typescript-eslint`, React Hooks), `prettier`, `husky`, `lint-staged`
 
 Tests: Vitest, which runs the compiled server script in Lua 5.4 through `wasmoon`. The app and the client script have none.
@@ -56,7 +56,7 @@ A Husky pre-commit hook runs lint-staged: ESLint with fixes and Prettier on stag
 
 - React and the kit come from the phone: the plugin of the kit makes `app.js` take them from there when it is loaded, as the page can't resolve an import. Never bundle either, and add no library that does: hooks fail with two copies of React. React's types are only a dev dependency.
 - Build screens from the components of the kit. Styles go in CSS modules, so that they only apply inside the app.
-- The app has no page: call the client script with `callClient` of `src/ui/call-client.ts`, which knows the types of its callbacks, not with `callResource` of the kit. `SendNUIMessage` doesn't reach it.
+- The app has no page: call the client script with `callClient` of `src/ui/call-client.ts`, which knows the types of its callbacks, not with `callResource` of the kit. `SendNUIMessage` doesn't reach it: tell it something with `sendToApp` of `bnana-phone-core`, which a screen gets with `useResourceNews`. News is lost while the screen isn't shown, so also load when it opens.
 - The screens are unmounted while another screen or app is open. After waiting for an answer, a screen checks that it is still shown before it navigates.
 - A photo is a URL or a reference `photo:<uuid>`: save the text, and show it with `Picture`, never with `<img>`.
 - A screen in `handles` of `src/server/register/index.ts` has to be in `screens` of `src/ui/main.ts` by the same name. Nothing checks that.
@@ -75,6 +75,7 @@ For `src/client` and `src/server`:
 - Declare events and NUI callbacks once, in `types/` of the side that handles or registers them, and name that file in the comment. Prefix events with the name of the resource.
 - Write `this: void` first in every named function, so TypeScriptToLua calls it with `.` and not `:`.
 - Use only what TypeScriptToLua supports, and no Node or DOM APIs.
+- The client script works without `bnana-phone-core`: a call to an export that isn't there raises an error, so catch it.
 - Only `register/` calls `bnana-phone-data`. The resource never starts without it, but goes on when it stops later. A call to an export that it doesn't have raises an error, so catch it and print what that means.
 - File names are in kebab-case and don't repeat the name of their folder.
 

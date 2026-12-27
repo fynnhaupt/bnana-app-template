@@ -21,6 +21,18 @@ test('keeps the reference or the URL of a photo, for everybody', async () => {
   });
 });
 
+test('tells everybody about a new post, and only about that', async () => {
+  const server = await startServer();
+  server.connect(1, 'Ada');
+
+  server.ask(1, 'getPosts');
+  server.ask(1, 'post', 'no photo');
+  expect(server.news).toEqual([]);
+
+  server.ask(1, 'post', REFERENCE);
+  expect(server.news).toEqual(['bnana-phone-app-template:posted']);
+});
+
 test.each([
   ['nothing', undefined],
   ['no text', 5],

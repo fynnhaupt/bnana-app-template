@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@bnana-phone/kit>@bnana-phone/contracts': '-'
+
 importers:
 
   .:
@@ -192,11 +195,11 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(@typescript-to-lua/language-extensions@1.19.0)
       '@bnana-phone/contracts':
-        specifier: 0.1.0-rc.0
-        version: 0.1.0-rc.0
+        specifier: github:fynnhaupt/bnana-phone-sdk#e7bf89c69a4593e9b61ff3d29fa20d7900c729a5&path:packages/contracts
+        version: https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5#path:packages/contracts
       '@bnana-phone/kit':
-        specifier: 0.1.0-rc.0
-        version: 0.1.0-rc.0(@types/react@19.3.4)(vite@8.4.5(@types/node@26.6.12)(yaml@2.9.1))
+        specifier: github:fynnhaupt/bnana-phone-sdk#e7bf89c69a4593e9b61ff3d29fa20d7900c729a5&path:packages/kit
+        version: https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5#path:packages/kit(@types/react@19.3.4)(vite@8.4.5(@types/node@26.6.12)(yaml@2.9.1))
       '@changesets/changelog-github':
         specifier: ^2.0.1
         version: 2.0.1
@@ -372,11 +375,13 @@ packages:
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
 
-  '@bnana-phone/contracts@0.1.0-rc.0':
-    resolution: {integrity: sha512-HttFQ36iJzTRt8Fbw0J/UOSkz6r5kw22A8kCUOzR2nVVvicoFK7VOHhPEr0eAkSl8Zn4g7+NhBk8meX8Zj7b1w==}
+  '@bnana-phone/contracts@https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5#path:packages/contracts':
+    resolution: {gitHosted: true, integrity: sha512-nsirmLda0ekpV2Z+dThKN+fMbo2bVdQRdUGlz/hjjeHp3pRsZoQ5I2jNy9aTrkn1qZJuU4cSqfhh54Lm2UmNVQ==, path: packages/contracts, tarball: https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5}
+    version: 0.1.0-rc.0
 
-  '@bnana-phone/kit@0.1.0-rc.0':
-    resolution: {integrity: sha512-Sxj20gkUzjcL9BEp7IWDOUljzQsLtSzPN2o2QXMvYOdGaI319gAsTvYzI+dyv6RndUvSGq00AzQ9toOGjEzMPw==}
+  '@bnana-phone/kit@https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5#path:packages/kit':
+    resolution: {gitHosted: true, integrity: sha512-nsirmLda0ekpV2Z+dThKN+fMbo2bVdQRdUGlz/hjjeHp3pRsZoQ5I2jNy9aTrkn1qZJuU4cSqfhh54Lm2UmNVQ==, path: packages/kit, tarball: https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5}
+    version: 0.1.0-rc.0
     peerDependencies:
       '@types/react': ^19.0.0
       vite: ^8.0.0
@@ -1782,11 +1787,10 @@ snapshots:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
 
-  '@bnana-phone/contracts@0.1.0-rc.0': {}
+  '@bnana-phone/contracts@https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5#path:packages/contracts': {}
 
-  '@bnana-phone/kit@0.1.0-rc.0(@types/react@19.3.4)(vite@8.4.5(@types/node@26.6.12)(yaml@2.9.1))':
+  '@bnana-phone/kit@https://codeload.github.com/fynnhaupt/bnana-phone-sdk/tar.gz/e7bf89c69a4593e9b61ff3d29fa20d7900c729a5#path:packages/kit(@types/react@19.3.4)(vite@8.4.5(@types/node@26.6.12)(yaml@2.9.1))':
     dependencies:
-      '@bnana-phone/contracts': 0.1.0-rc.0
       '@types/react': 19.3.4
     optionalDependencies:
       vite: 8.4.5(@types/node@26.6.12)(yaml@2.9.1)

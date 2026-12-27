@@ -1,4 +1,4 @@
-import { Button, Picture, Screen, useNavigate } from '@bnana-phone/kit';
+import { Button, Picture, Screen, useNavigate, useResourceNews } from '@bnana-phone/kit';
 import { useEffect, useState } from 'react';
 import { callClient } from './call-client.ts';
 import styles from './posts.module.css';
@@ -9,23 +9,30 @@ export function Posts() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [hasProblem, setHasProblem] = useState(false);
 
-  // Nothing tells the app about new posts, so it asks each time the screen is shown, also after `NewPost`.
+  // News from our client script: somebody has posted.
+  const [newsCount, setNewsCount] = useState(0);
+  useResourceNews('posted', () => setNewsCount((count) => count + 1));
+
+  // Asks with each news, and each time the screen is shown, also after `NewPost`: news that came while it
+  // wasn't there is lost.
   useEffect(() => {
-    let isShown = true;
+    // An answer doesn't count any more when the screen is gone or asks again.
+    let isCurrent = true;
 
     async function load() {
       const answer = await callClient('getPosts').catch(() => undefined);
-      if (!isShown) return;
+      if (!isCurrent) return;
 
-      if (answer?.isDone === true) setPosts(answer.posts ?? []);
-      else setHasProblem(true);
+      const isDone = answer?.isDone === true;
+      if (isDone) setPosts(answer.posts ?? []);
+      setHasProblem(!isDone);
     }
 
     void load();
     return () => {
-      isShown = false;
+      isCurrent = false;
     };
-  }, []);
+  }, [newsCount]);
 
   return (
     <Screen title="Posts">
