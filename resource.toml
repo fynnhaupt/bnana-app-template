@@ -3,7 +3,7 @@
 [resource]
 api_version = 2
 name = "bnana-app-template"
-version = "0.1.0"
+version = "0.2.0"
 author = "Fynn Haupt <fynn.haupt2@gmail.com>"
 description = "A template for your own app on Bnana"
 dependencies = ["bnana-data"]
