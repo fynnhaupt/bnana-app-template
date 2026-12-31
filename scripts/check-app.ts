@@ -7,7 +7,7 @@ import { parseAst } from 'vite';
 // knows of. This looks at the finished file, and for a React that a library brought along: with two
 // copies the build works, but the hooks fail in the game.
 
-// How the app asks `bnana-core`, in the code that the plugin adds.
+// The symbol with which the app asks `bnana-core`, in the code that the plugin adds.
 const CORE = 'bnana';
 // What minifying leaves of a React: its internals, if anything uses them, and how its hooks call the
 // renderer, `x.H.useState()` since React 19 and `x.current.useState()` before.
