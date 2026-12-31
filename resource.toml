@@ -2,11 +2,11 @@
 
 [resource]
 api_version = 2
-name = "bnana-phone-app-template"
+name = "bnana-app-template"
 version = "0.1.0"
 author = "Fynn Haupt <fynn.haupt2@gmail.com>"
-description = "A template for your own app on the Bnana Phone"
-dependencies = ["bnana-phone-data"]
+description = "A template for your own app on Bnana"
+dependencies = ["bnana-data"]
 
 [capabilities]
 nui = true
@@ -15,8 +15,8 @@ nui = true
 server = ["dist/server.lua"]
 client = ["dist/client.lua"]
 
-# There is no page: the phone loads the module and its styles into its own page. They are listed so
-# that players download them, and strict mode is off so that the page of the phone may call the NUI
+# There is no page: `bnana-core` loads the module and its styles into its own page. They are listed so
+# that players download them, and strict mode is off so that the page of core may call the NUI
 # callbacks of this resource. So may the page of any other resource: the server checks what comes in.
 [nui]
 callback_strict_mode = false

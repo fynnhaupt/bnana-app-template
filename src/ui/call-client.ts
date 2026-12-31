@@ -1,4 +1,4 @@
-import { callResource } from '@bnana-phone/kit';
+import { callResource } from '@bnana/kit';
 
 /**
  * Calls a NUI callback of our client script. `callResource` of the kit knows neither the payload nor

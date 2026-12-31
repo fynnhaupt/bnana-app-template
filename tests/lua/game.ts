@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { CustomApp } from '@bnana-phone/contracts';
+import type { CustomApp } from '@bnana/contracts';
 import { onTestFinished } from 'vitest';
 import { LuaFactory } from 'wasmoon';
 import { SERVER_BUNDLE } from './build.ts';

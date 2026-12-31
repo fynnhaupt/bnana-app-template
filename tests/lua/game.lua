@@ -1,11 +1,11 @@
--- Stands in for the server of AmericasM in a Lua VM, and for `bnana-phone-data`. `game.ts` starts it.
+-- Stands in for the server of AmericasM in a Lua VM, and for `bnana-data`. `game.ts` starts it.
 --
 -- It has only the functions that the script uses. One that is missing here fails the test with its name:
 -- add it then, as AmericasM documents it.
 
 fake = {}
 
-local DATA = 'bnana-phone-data'
+local DATA = 'bnana-data'
 
 local handlers = {}
 local netEvents = {}

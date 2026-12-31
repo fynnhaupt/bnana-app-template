@@ -17,27 +17,27 @@ function addPost(this: void, player: number, image: string): void {
 
 function sendAnswer(this: void, player: number, requestId: number, isDone: boolean): void {
   const answer: PostsAnswer = { isDone, posts: posts.length > 0 ? posts : undefined };
-  TriggerClientEvent('bnana-phone-app-template:answer', player, requestId, answer);
+  TriggerClientEvent('bnana-app-template:answer', player, requestId, answer);
 }
 
 /** Tells every client, so that an app that shows the posts loads them again. */
 function tellEverybody(this: void): void {
-  TriggerClientEvent('bnana-phone-app-template:posted', -1);
+  TriggerClientEvent('bnana-app-template:posted', -1);
 }
 
 export function startPosts(this: void): void {
   // A client can send anything: check the arguments before you use them. Who it is comes from `source`,
   // never from the arguments. It is set for every net event; the check narrows its type, which is
   // `undefined` before the first handler.
-  RegisterNetEvent('bnana-phone-app-template:getPosts');
-  AddEventHandler('bnana-phone-app-template:getPosts', (requestId) => {
+  RegisterNetEvent('bnana-app-template:getPosts');
+  AddEventHandler('bnana-app-template:getPosts', (requestId) => {
     if (typeof requestId !== 'number' || source === undefined) return;
 
     sendAnswer(source, requestId, true);
   });
 
-  RegisterNetEvent('bnana-phone-app-template:post');
-  AddEventHandler('bnana-phone-app-template:post', (requestId, image) => {
+  RegisterNetEvent('bnana-app-template:post');
+  AddEventHandler('bnana-app-template:post', (requestId, image) => {
     if (typeof requestId !== 'number' || source === undefined) return;
 
     const isDone = isImage(image);

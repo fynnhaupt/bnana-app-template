@@ -6,7 +6,7 @@
   "changelog": [
     "@changesets/changelog-github",
     {
-      "repo": "fynnhaupt/bnana-phone-app-template"
+      "repo": "fynnhaupt/bnana-app-template"
     }
   ],
   "commit": false,

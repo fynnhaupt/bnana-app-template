@@ -30,7 +30,7 @@ test('tells everybody about a new post, and only about that', async () => {
   expect(server.news).toEqual([]);
 
   server.ask(1, 'post', REFERENCE);
-  expect(server.news).toEqual(['bnana-phone-app-template:posted']);
+  expect(server.news).toEqual(['bnana-app-template:posted']);
 });
 
 test.each([

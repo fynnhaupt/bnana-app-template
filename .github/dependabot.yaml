@@ -13,8 +13,8 @@ updates:
         update-types:
           - major
 
-      bnana-phone:
-        patterns: ['@bnana-phone/*']
+      bnana:
+        patterns: ['@bnana/*']
         update-types:
           - major
 
