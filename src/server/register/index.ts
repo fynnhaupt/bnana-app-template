@@ -1,17 +1,17 @@
-// Registers the app with the data resource of the phone, which hands it on to the phone. If your server
-// runs `bnana-phone-data` under another name, change the name here, in `types/exports.d.ts` and in
+// Registers the app with the data resource of Bnana, which hands it on to core. If your server
+// runs `bnana-data` under another name, change the name here, in `types/exports.d.ts` and in
 // `resource.toml`.
 
-import type { CustomApp } from '@bnana-phone/contracts';
+import type { CustomApp } from '@bnana/contracts';
 
-const DATA = 'bnana-phone-data';
+const DATA = 'bnana-data';
 
-/** What the phone has to know before it loads the app. */
+/** What core has to know before it loads the app. */
 const APP: CustomApp = {
   // No other app on the server may have it.
   id: 'posts',
   name: 'Posts',
-  // The name of a Lucide icon that the phone has.
+  // The name of a Lucide icon that Bnana has.
   icon: 'newspaper',
   color: 'pink',
   // The version of the kit's interface, not of the package.
@@ -24,7 +24,7 @@ const APP: CustomApp = {
   // For the App Store.
   tagline: 'Photos from all over the city',
   about: 'Share your best photos and see what everybody else has posted.',
-  maker: 'Bnana Phone'
+  maker: 'Bnana'
 };
 
 /**

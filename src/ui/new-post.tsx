@@ -1,11 +1,4 @@
-import {
-  Button,
-  Picture,
-  Screen,
-  useActionInput,
-  useNavigate,
-  usePhotoPicker
-} from '@bnana-phone/kit';
+import { Button, Picture, Screen, useActionInput, useNavigate, usePhotoPicker } from '@bnana/kit';
 import { useEffect, useRef, useState } from 'react';
 import { callClient } from './call-client.ts';
 

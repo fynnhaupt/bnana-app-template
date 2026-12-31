@@ -1,4 +1,4 @@
-// What the phone gives an app for a photo: a URL, or a reference `photo:<uuid>` to one that it keeps.
+// What Bnana gives an app for a photo: a URL, or a reference `photo:<uuid>` to one that it keeps.
 
 const MAX_LENGTH = 2048;
 
@@ -8,7 +8,7 @@ const REFERENCE = `^photo:${UUID}$`;
 const URL = '^https://[%w%p]+$';
 
 /**
- * Whether it can be a photo. That the photo exists, only the phone knows. A real app should also check
+ * Whether it can be a photo. That the photo exists, only Bnana knows. A real app should also check
  * that a URL is from a place it trusts, as the phones of all players load it.
  */
 export function isImage(this: void, value: unknown): value is string {

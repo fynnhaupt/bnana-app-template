@@ -1,4 +1,4 @@
-import { phoneApp } from '@bnana-phone/kit/vite';
+import { bnanaApp } from '@bnana/kit/vite';
 import { defineConfig } from 'vite';
 import checker from 'vite-plugin-checker';
 
@@ -6,7 +6,7 @@ import checker from 'vite-plugin-checker';
 export default defineConfig(({ mode }) => ({
   plugins: [
     // Builds `dist/ui/app.js` and `app.css`, and leaves React and the kit out of them.
-    phoneApp({ entry: 'src/ui/main.ts' }),
+    bnanaApp({ entry: 'src/ui/main.ts' }),
     checker({ typescript: { tsconfigPath: 'tsconfig.ui.json' } })
   ],
   build: {

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { startServer } from './game.ts';
 
-const DATA = 'bnana-phone-data';
+const DATA = 'bnana-data';
 
 test('registers the app at the start', async () => {
   const server = await startServer();

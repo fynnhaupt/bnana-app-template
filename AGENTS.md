@@ -1,6 +1,6 @@
 ## Project
 
-A template for a custom app of the Bnana Phone, a phone for [AmericasM](https://github.com/Vonsek/AmericasM). The app is a resource with client and server scripts in TypeScript, compiled to Lua by TypeScriptToLua, and a React module that the phone loads into its own page. The app registers itself with `bnana-phone-data`, but that one doesn't take it yet, and the phone (`bnana-phone-core`) can't load custom apps, so nothing here has run in the phone.
+A template for a custom app of Bnana, which brings a phone to [AmericasM](https://github.com/Vonsek/AmericasM) servers. The app is a resource with client and server scripts in TypeScript, compiled to Lua by TypeScriptToLua, and a React module that `bnana-core` loads into its own page. The app registers itself with `bnana-data`, which hands it on to core.
 
 ## Stack
 
@@ -8,8 +8,8 @@ pnpm, Node 26.
 
 - Language: TypeScript 6
 - Scripts: `typescript-to-lua`, Lua 5.4 target, one Lua bundle per side
-- App: React 19 and `@bnana-phone/kit`, both provided by the phone; built with Vite 8 into one ES module without imports
-- Types: `@americasm-sdk/tstl-types` and `@bnana-phone/contracts` (scripts), `@americasm-sdk/ts-types` (app). The kit and the contracts come from npm as an exact prerelease; a new one also goes into `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`
+- App: React 19 and `@bnana/kit`, both provided by `bnana-core`; built with Vite 8 into one ES module without imports
+- Types: `@americasm-sdk/tstl-types` and `@bnana/contracts` (scripts), `@americasm-sdk/ts-types` (app). Until the kit and the contracts are on npm, both come from the same commit of [bnana-sdk](https://github.com/fynnhaupt/bnana-sdk), with an override in `pnpm-workspace.yaml`; after that from npm as an exact prerelease, and a new one also goes into `minimumReleaseAgeExclude` there
 - Tooling: `eslint` (`typescript-eslint`, React Hooks), `prettier`, `husky`, `lint-staged`
 
 Tests: Vitest, which runs the compiled server script in Lua 5.4 through `wasmoon`. The app and the client script have none.
@@ -18,7 +18,7 @@ Tests: Vitest, which runs the compiled server script in Lua 5.4 through `wasmoon
 
 - `src/ui/` — the app, built to `dist/ui/app.js` and `dist/ui/app.css`; `main.ts` exports it as `default` with its screens, `call-client.ts` calls the client script
 - `src/client/` — client script, bundled to `dist/client.lua`
-- `src/server/` — server script, bundled to `dist/server.lua`; `register/` registers the app with `bnana-phone-data`
+- `src/server/` — server script, bundled to `dist/server.lua`; `register/` registers the app with `bnana-data`
 - Inside, both are built the same way (rules under [Scripts](#scripts)): `main.ts` only starts the features, `<feature>/` has one folder per feature with its `index.ts`, and `types/` the declaration files of the side
 - `src/shared/types/` — types that the app and both scripts use; there is no shared script
 - `tests/lua/` — tests of the server script, with a fake game; not in `src/server`, where TSTL would compile them into the bundle
@@ -54,9 +54,9 @@ A Husky pre-commit hook runs lint-staged: ESLint with fixes and Prettier on stag
 
 ### App
 
-- React and the kit come from the phone: the plugin of the kit makes `app.js` take them from there when it is loaded, as the page can't resolve an import. Never bundle either, and add no library that does: hooks fail with two copies of React. React's types are only a dev dependency.
+- React and the kit come from core: the plugin of the kit makes `app.js` take them from there when it is loaded, as the page can't resolve an import. Never bundle either, and add no library that does: hooks fail with two copies of React. React's types are only a dev dependency.
 - Build screens from the components of the kit. Styles go in CSS modules, so that they only apply inside the app.
-- The app has no page: call the client script with `callClient` of `src/ui/call-client.ts`, which knows the types of its callbacks, not with `callResource` of the kit. `SendNUIMessage` doesn't reach it: tell it something with `sendToApp` of `bnana-phone-core`, which a screen gets with `useResourceNews`. News is lost while the screen isn't shown, so also load when it opens.
+- The app has no page: call the client script with `callClient` of `src/ui/call-client.ts`, which knows the types of its callbacks, not with `callResource` of the kit. `SendNUIMessage` doesn't reach it: tell it something with `sendToApp` of `bnana-core`, which a screen gets with `useResourceNews`. News is lost while the screen isn't shown, so also load when it opens.
 - The screens are unmounted while another screen or app is open. After waiting for an answer, a screen checks that it is still shown before it navigates.
 - A photo is a URL or a reference `photo:<uuid>`: save the text, and show it with `Picture`, never with `<img>`.
 - A screen in `handles` of `src/server/register/index.ts` has to be in `screens` of `src/ui/main.ts` by the same name. Nothing checks that.
@@ -75,8 +75,8 @@ For `src/client` and `src/server`:
 - Declare events and NUI callbacks once, in `types/` of the side that handles or registers them, and name that file in the comment. Prefix events with the name of the resource.
 - Write `this: void` first in every named function, so TypeScriptToLua calls it with `.` and not `:`.
 - Use only what TypeScriptToLua supports, and no Node or DOM APIs.
-- The client script works without `bnana-phone-core`: a call to an export that isn't there raises an error, so catch it.
-- Only `register/` calls `bnana-phone-data`. The resource never starts without it, but goes on when it stops later. A call to an export that it doesn't have raises an error, so catch it and print what that means.
+- The client script works without `bnana-core`: a call to an export that isn't there raises an error, so catch it.
+- Only `register/` calls `bnana-data`. The resource never starts without it, but goes on when it stops later. A call to an export that it doesn't have raises an error, so catch it and print what that means.
 - File names are in kebab-case and don't repeat the name of their folder.
 
 ### Tests

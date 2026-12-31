@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseAst } from 'vite';
 
-// The page of the phone can't resolve an import, so `app.js` may have none: the plugin of the kit makes
-// it take React and the kit from the phone when it is loaded. The plugin fails the build on imports it
+// The page of core can't resolve an import, so `app.js` may have none: the plugin of the kit makes
+// it take React and the kit from core when it is loaded. The plugin fails the build on imports it
 // knows of. This looks at the finished file, and for a React that a library brought along: with two
 // copies the build works, but the hooks fail in the game.
 
-// How the app asks the phone, in the code that the plugin adds.
-const PHONE = 'bnana-phone';
+// The symbol with which the app asks `bnana-core`, in the code that the plugin adds.
+const CORE = 'bnana';
 // What minifying leaves of a React: its internals, if anything uses them, and how its hooks call the
 // renderer, `x.H.useState()` since React 19 and `x.current.useState()` before.
 const REACT_INSIDE = /__(CLIENT|SECRET)_INTERNALS_DO_NOT_USE|\.(H|current)\.use[A-Z]\w*\(/;
@@ -19,7 +19,7 @@ const code = readFileSync(file, 'utf8');
 /** What the file imports, or exports from elsewhere. An `import()` counts, also of a computed name. */
 const imports = new Set<string>();
 let hasDefault = false;
-let asksPhone = false;
+let asksCore = false;
 
 // Only to walk the tree: JSON.stringify calls this for everything in it.
 JSON.stringify(parseAst(code), (_key, value: unknown) => {
@@ -33,7 +33,7 @@ JSON.stringify(parseAst(code), (_key, value: unknown) => {
   if (value.type === 'ExportSpecifier' && 'exported' in value) {
     if ((value.exported as { name?: string }).name === 'default') hasDefault = true;
   }
-  if (getText(value) === PHONE) asksPhone = true;
+  if (getText(value) === CORE) asksCore = true;
   return value;
 });
 
@@ -50,12 +50,10 @@ function getText(node: unknown): string | undefined {
 }
 
 const problems = [...imports].map(
-  (name) => `It imports ${name}, but the phone can't resolve imports. Is there an \`external\`?`
+  (name) => `It imports ${name}, but core can't resolve imports. Is there an \`external\`?`
 );
-if (!asksPhone) {
-  problems.push(
-    "It doesn't take React and the kit from the phone. Is `phoneApp` in vite.config.ts?"
-  );
+if (!asksCore) {
+  problems.push("It doesn't take React and the kit from core. Is `bnanaApp` in vite.config.ts?");
 }
 if (!hasDefault) problems.push('It has no default export, which is the app.');
 if (REACT_INSIDE.test(code)) {
@@ -63,8 +61,8 @@ if (REACT_INSIDE.test(code)) {
 }
 
 if (problems.length > 0) {
-  console.error(`${file} would not work in the phone:\n${problems.join('\n')}`);
+  console.error(`${file} would not work in core:\n${problems.join('\n')}`);
   process.exitCode = 1;
 } else {
-  console.log('app.js has no imports, and takes React and the kit from the phone.');
+  console.log('app.js has no imports, and takes React and the kit from core.');
 }

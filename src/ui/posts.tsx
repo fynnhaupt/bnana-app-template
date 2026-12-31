@@ -1,4 +1,4 @@
-import { Button, Picture, Screen, useNavigate, useResourceNews } from '@bnana-phone/kit';
+import { Button, Picture, Screen, useNavigate, useResourceNews } from '@bnana/kit';
 import { useEffect, useState } from 'react';
 import { callClient } from './call-client.ts';
 import styles from './posts.module.css';

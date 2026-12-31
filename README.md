@@ -1,10 +1,10 @@
-# Bnana Phone app template
+# Bnana app template
 
 ## What is this?
 
-A starter resource for your own app on the Bnana Phone, a phone for [AmericasM](https://github.com/Vonsek/AmericasM). You write the app with React and the kit of the phone, and its client and server scripts in TypeScript, which [TypeScriptToLua](https://typescripttolua.github.io) compiles to Lua.
+A starter resource for your own app on Bnana, which brings a phone to [AmericasM](https://github.com/Vonsek/AmericasM) servers. You write the app with React and the kit of Bnana, and its client and server scripts in TypeScript, which [TypeScriptToLua](https://typescripttolua.github.io) compiles to Lua.
 
-An app is a resource of its own, but it has no NUI page. It brings a JavaScript module, `app.js`, which the phone loads into its own page and shows like a built-in app.
+An app is a resource of its own, but it has no NUI page. It brings a JavaScript module, `app.js`, which `bnana-core` loads into its own page and shows like a built-in app.
 
 The example shows what everybody has posted. On its second screen, "New post", the player chooses a photo and posts it. Other apps can open that screen too, to share a photo:
 
@@ -12,9 +12,9 @@ The example shows what everybody has posted. On its second screen, "New post", t
 2. The app calls a NUI callback of its client script, with `callResource` of the kit.
 3. The client script asks the server script with a net event.
 4. The server script checks the request, keeps the post and answers.
-5. It also tells every client that there is a new post. The client script passes that on with the export `sendToApp` of the phone, and an app that shows the posts loads them again.
+5. It also tells every client that there is a new post. The client script passes that on with the export `sendToApp` of `bnana-core`, and an app that shows the posts loads them again.
 
-> **Status: release candidate.** To see your app in the game, the server needs `bnana-phone-core` and `bnana-phone-data`, both from `0.1.0-rc.0`, and an adapter, such as the [demo adapter](https://github.com/fynnhaupt/bnana-phone-adapter-demo). The names of the kit can still change. What doesn't work yet for custom apps is in [docs/not-working-yet.md](https://github.com/fynnhaupt/bnana-phone-core/blob/main/docs/not-working-yet.md) of core.
+> **Status: release candidate.** To see your app in the game, the server needs `bnana-core`, `bnana-phone` and `bnana-data`, each in the first version with this name, and an adapter, such as the [demo adapter](https://github.com/fynnhaupt/bnana-adapter-demo). Core has the apps, and `bnana-phone` is the device they run on. The names of the kit can still change. What doesn't work yet for custom apps is in [docs/not-working-yet.md](https://github.com/fynnhaupt/bnana-core/blob/main/docs/not-working-yet.md) of core.
 
 ## Getting started
 
@@ -34,7 +34,7 @@ Requires [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io).
    pnpm build
    ```
 
-The finished resource is in `build/`. It needs `bnana-phone-data` on the server and doesn't start without it. If that one stops later, the app registers again when it is back.
+The finished resource is in `build/`. It needs `bnana-data` on the server and doesn't start without it. If that one stops later, the app registers again when it is back.
 
 ## Using this template
 
@@ -46,7 +46,7 @@ A few files still point to this template. Change them for your app:
 | `package.json`                 | `name`, `description`, `license` and `repository.url`; set `version` to `0.0.0`                                             |
 | `.changeset/config.json`       | `repo` in the `changelog` entry, as `owner/repository`, so changelog links work                                             |
 | `src/server/register/index.ts` | `id`, `name`, `icon`, `color`, the texts for the App Store and `handles`. No other app on the server may have the same `id` |
-| `src/**/*`                     | The `bnana-phone-app-template` prefix of the events, in the scripts and in `types/`                                         |
+| `src/**/*`                     | The `bnana-app-template` prefix of the events, in the scripts and in `types/`                                               |
 | `tests/lua/`                   | What the tests expect of your app                                                                                           |
 | `LICENSE`                      | Keep its notice, and add your own next to it                                                                                |
 | `README.md`, `AGENTS.md`       | What they say about the template                                                                                            |
@@ -74,22 +74,22 @@ For releases, let GitHub Actions open pull requests: in your repository, go to *
 ### The app
 
 - `main.ts` exports the app, with the screen it starts with, `posts.tsx`, and the others by name, here `new-post.tsx`. `useNavigate` opens them. `call-client.ts` calls the client script, with the types of its callbacks.
-- React and the kit are not in `app.js`. It has no imports either, as the page of the phone can't resolve them: when it is loaded, it takes both from the phone. With two copies of React, hooks fail. So React is not a dependency here, only its types are, and you can't use a library that brings a React of its own.
-- A photo is a URL, or a reference such as `photo:<uuid>` to one that the phone keeps. Save that text as it is, and show it with `Picture`: an `<img>` can't show a reference.
+- React and the kit are not in `app.js`. It has no imports either, as the page of core can't resolve them: when it is loaded, it takes both from core. With two copies of React, hooks fail. So React is not a dependency here, only its types are, and you can't use a library that brings a React of its own.
+- A photo is a URL, or a reference such as `photo:<uuid>` to one that Bnana keeps. Save that text as it is, and show it with `Picture`: an `<img>` can't show a reference.
 - The styles are in a CSS module, so they only apply inside the app.
 - The screens of an app are gone while another app is open, and so is what they keep in `useState`.
-- The app has no page, so `SendNUIMessage` of its client script doesn't reach it. That one calls `exports['bnana-phone-core'].sendToApp(name, data)` instead, and the screen gets it with `useResourceNews(name, handler)`. News that comes while the screen isn't shown is lost, so `posts.tsx` also loads the posts when it opens.
-- It runs in the page of the phone. An endless loop in it freezes the phone.
+- The app has no page, so `SendNUIMessage` of its client script doesn't reach it. That one calls `exports['bnana-core'].sendToApp(name, data)` instead, and the screen gets it with `useResourceNews(name, handler)`. News that comes while the screen isn't shown is lost, so `posts.tsx` also loads the posts when it opens.
+- It runs in the page of core. An endless loop in it freezes the phone.
 
 ### Registering the app
 
-`src/server/register/index.ts` tells `bnana-phone-data` what the phone has to know before it loads the app. It does so when the resource starts, and again when `bnana-phone-data` does, as that one has forgotten its apps then. The fields are described in `CustomApp` of `@bnana-phone/contracts`.
+`src/server/register/index.ts` tells `bnana-data` what core has to know before it loads the app. It does so when the resource starts, and again when `bnana-data` does, as that one has forgotten its apps then. The fields are described in `CustomApp` of `@bnana/contracts`.
 
 - `module` and `styles` are the built files. An app without any styles has no `app.css`, so leave `styles` out then.
 - `kit` is the version of the kit's interface, not of its package.
 - `handles` names the screen that opens when another app asks for an action. Here `photo.share` opens `NewPost`, which gets the photo from `useActionInput('photo.share')` and returns to the other app with `finish()`. The name has to be one of `screens` in `src/ui/main.ts`; nothing checks that.
 
-If `bnana-phone-data` is too old to take apps, the console of the server says so, and the rest of the resource goes on. If it refuses the app, for example because of its `id`, it prints the reason itself.
+If `bnana-data` is too old to take apps, the console of the server says so, and the rest of the resource goes on. If it refuses the app, for example because of its `id`, it prints the reason itself.
 
 ### The scripts
 
@@ -106,13 +106,13 @@ There is no shared script, as the example doesn't need one. To add one, take `ts
 `resource.toml` has no `page`, but two entries under `[nui]`:
 
 - `files` lists the built app, so that players download it.
-- `callback_strict_mode = false` lets the page of the phone call the NUI callbacks of your resource. So can the page of every other resource. Strict mode is on by default, and then only a page of your own resource can. The manifest docs don't list this setting.
+- `callback_strict_mode = false` lets the page of core call the NUI callbacks of your resource. So can the page of every other resource. Strict mode is on by default, and then only a page of your own resource can. The manifest docs don't list this setting.
 
 The rest of the format is described in the [manifest docs](https://americasm.tech/docs#manifest).
 
 ## Types
 
-Types come from the [AmericasM SDK](https://github.com/fynnhaupt/americasm-sdk): [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for the scripts and [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) for the app. Those of the kit come from `@bnana-phone/kit` in the [Bnana Phone SDK](https://github.com/fynnhaupt/bnana-phone-sdk), which also has the Vite plugin that builds the app, and those of `registerApp` and `sendToApp` from `@bnana-phone/contracts` there.
+Types come from the [AmericasM SDK](https://github.com/fynnhaupt/americasm-sdk): [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for the scripts and [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) for the app. Those of the kit come from `@bnana/kit` in the [Bnana SDK](https://github.com/fynnhaupt/bnana-sdk), which also has the Vite plugin that builds the app, and those of `registerApp` and `sendToApp` from `@bnana/contracts` there.
 
 Declare your own events and callbacks once, on the side that handles them:
 
@@ -125,7 +125,7 @@ Declare your own events and callbacks once, on the side that handles them:
 | `src/server/types/exports.d.ts`       | Exports of other resources that you call      | `AmericasmServerExports` | Server              |
 | `src/shared/types/`                   | Types of your own that these declarations use |                          | Client, server, app |
 
-Other resources use the same event names, so prefix yours with the name of your resource. NUI callbacks need no prefix, as the phone calls them at your resource only.
+Other resources use the same event names, so prefix yours with the name of your resource. NUI callbacks need no prefix, as core calls them at your resource only.
 
 Write `this: void` first in each function of the scripts, so TypeScriptToLua calls it with `.` and not `:`.
 
@@ -144,11 +144,11 @@ Run these from the root:
 | `pnpm format`     | Check formatting with Prettier                                           |
 | `pnpm format:fix` | Fix formatting with Prettier                                             |
 
-To build one part only, run `pnpm build:ui`, `pnpm build:client` or `pnpm build:server`. `pnpm build:ui` also checks that `app.js` has no imports and takes React and the kit from the phone, and looks for a React that a library brought along.
+To build one part only, run `pnpm build:ui`, `pnpm build:client` or `pnpm build:server`. `pnpm build:ui` also checks that `app.js` has no imports and takes React and the kit from core, and looks for a React that a library brought along.
 
 Type errors are reported by TypeScriptToLua when it compiles the scripts, and by Vite when it builds the app. `pnpm type-check` covers the rest.
 
-The tests run the compiled server script in Lua 5.4. `tests/lua/game.lua` stands in for the game and for `bnana-phone-data`, and has only the functions the script uses: when you use another one, the test fails with its name, so add it there. The app and the client script have no tests.
+The tests run the compiled server script in Lua 5.4. `tests/lua/game.lua` stands in for the game and for `bnana-data`, and has only the functions the script uses: when you use another one, the test fails with its name, so add it there. The app and the client script have no tests.
 
 A pre-commit hook runs ESLint and Prettier on staged files.
 

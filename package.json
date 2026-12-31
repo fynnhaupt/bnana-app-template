@@ -1,11 +1,11 @@
 {
-  "name": "bnana-phone-app-template",
-  "description": "A template for your own app on the Bnana Phone.",
+  "name": "bnana-app-template",
+  "description": "A template for your own app on Bnana, which brings a phone to AmericasM servers.",
   "version": "0.1.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/fynnhaupt/bnana-phone-app-template"
+    "url": "https://github.com/fynnhaupt/bnana-app-template"
   },
   "type": "module",
   "private": true,
@@ -32,8 +32,8 @@
   "devDependencies": {
     "@americasm-sdk/ts-types": "^0.1.0",
     "@americasm-sdk/tstl-types": "^1.0.3",
-    "@bnana-phone/contracts": "0.1.0-rc.2",
-    "@bnana-phone/kit": "0.1.0-rc.2",
+    "@bnana/contracts": "github:fynnhaupt/bnana-sdk#4d5f6bd9b46efd5f73c7aec765ebb333543a0b0f&path:/packages/contracts",
+    "@bnana/kit": "github:fynnhaupt/bnana-sdk#4d5f6bd9b46efd5f73c7aec765ebb333543a0b0f&path:/packages/kit",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
